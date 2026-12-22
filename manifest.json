@@ -1,0 +1,26 @@
+{
+  "name": "PADI 학생기록파일 · 스쿠버홀릭 제주",
+  "short_name": "학생기록파일",
+  "description": "스쿠버홀릭 제주점 PADI 학생기록파일 (기밀사항) 작성 양식",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f8",
+  "theme_color": "#072538",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

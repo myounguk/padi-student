@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#072538">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="학생기록파일">
+  <meta name="format-detection" content="telephone=no">
+  <title>PADI 학생기록파일 (기밀사항) · 스쿠버홀릭 제주</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ───────────────────────── Header ───────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <circle cx="16" cy="11.5" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="16" cy="11.5" r="1.5" fill="currentColor"/>
+              <path d="M5 21c2.3-2 4.6-2 6.9 0s4.6 2 6.9 0 4.6-2 6.9 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M8 26.5c1.8-1.5 3.6-1.5 5.4 0s3.6 1.5 5.4 0 3.6-1.5 5.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+            </svg>
+          </span>
+          <span class="brand-name">스쿠버홀릭 제주</span>
+        </div>
+        <span class="conf-badge">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M4.2 7V5.2a3.8 3.8 0 0 1 7.6 0V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="2.8" y="7" width="10.4" height="7.2" rx="1.8" fill="currentColor"/>
+          </svg>
+          (기밀사항)
+        </span>
+      </div>
+      <p class="header-kicker">SCUBAHOLIC JEJU · PADI EDUCATION</p>
+      <h1 class="header-title">PADI 학생기록파일</h1>
+      <p class="header-sub">PADI 교육 등록을 위한 학생 기본 기록입니다.<br>모든 항목을 정확히 작성해 주세요.</p>
+      <ul class="header-chips" aria-label="양식 안내">
+        <li>필수 항목 17</li>
+        <li>약 3분</li>
+        <li>비공개 시트 보관</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 데모(미리보기) 안내: config.js 에 배포 URL 이 비어 있을 때만 표시 -->
+    <div class="notice notice-demo" id="demoBanner" role="status" hidden>
+      <span class="notice-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <strong>미리보기(데모) 모드</strong> — 아직 Google 시트 연동 전입니다.
+        제출하면 서버로 전송되지 않고, 이 화면에서 제출 요약·JSON·A4 인쇄(PDF)로만 확인할 수 있습니다.
+      </div>
+    </div>
+
+    <!-- ───────────────────────── Form view ───────────────────────── -->
+    <form class="form" id="recordForm" novalidate autocomplete="on">
+
+      <div class="error-summary" id="errorSummary" role="alert" tabindex="-1" hidden>
+        <p class="error-summary-title" id="errorSummaryTitle">확인이 필요한 항목이 있습니다.</p>
+        <ul id="errorSummaryList"></ul>
+      </div>
+
+      <!-- 개인정보 수집·이용 안내 및 동의 -->
+      <section class="card consent-card" aria-labelledby="consentTitle">
+        <div class="consent-head">
+          <span class="consent-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 3l7 2.6v5.1c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V5.6L12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.8 12.1l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h2 id="consentTitle">개인정보 수집·이용 안내</h2>
+        </div>
+        <dl class="consent-list">
+          <div>
+            <dt>수집 항목</dt>
+            <dd>성명(한글·영문), 이메일, 생년월일, 주소, 연락처, 결혼여부, 성별, 직업, 소개한 사람, 비상연락망(성명·관계·연락처·주소), 신장·체중·신발사이즈, 증명사진</dd>
+          </div>
+          <div>
+            <dt>수집 목적</dt>
+            <dd>PADI 교육 등록 및 자격 처리, 장비 배정, 수업·안전 관리 및 비상 연락</dd>
+          </div>
+          <div>
+            <dt>보유 기간</dt>
+            <dd>수집일로부터 PADI 교육 등록 및 기록 관리 목적이 달성될 때까지 보관하며, 목적 달성 또는 보유 기간 경과 시 지체 없이 파기합니다.</dd>
+          </div>
+          <div>
+            <dt>보관·파기</dt>
+            <dd>제출 내용은 스쿠버홀릭 제주 계정의 비공개 Google 스프레드시트와 소유자 전용 Drive 폴더에만 저장되며, 이 기기(브라우저)에는 저장되지 않습니다.</dd>
+          </div>
+        </dl>
+        <label class="check-row" for="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span class="check-box" aria-hidden="true"></span>
+          <span class="check-text">위 개인정보 수집·이용에 동의합니다. <em>(필수)</em></span>
+        </label>
+        <p class="field-error" id="err-consent" role="alert" hidden></p>
+      </section>
+
+      <!-- SECTION 01 · 기본 정보 -->
+      <section class="card" aria-labelledby="sec1Title">
+        <div class="section-head">
+          <span class="section-tag">SECTION 01</span>
+          <h2 id="sec1Title">기본 정보</h2>
+        </div>
+
+        <div class="field-group" role="group" aria-labelledby="f01-label">
+          <p class="field-label" id="f01-label"><span class="fnum">01</span>성명<span class="req" aria-hidden="true">*</span></p>
+          <div class="field-stack">
+            <div class="field">
+              <label class="sub-label" for="nameKo">성명 (한글)</label>
+              <input class="input" type="text" id="nameKo" name="nameKo" placeholder="예: 홍길동" autocomplete="name" maxlength="30" required aria-describedby="err-nameKo">
+              <p class="field-error" id="err-nameKo" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label class="sub-label" for="nameEn">영문 성명</label>
+              <input class="input" type="text" id="nameEn" name="nameEn" placeholder="예: Hong Gil Dong" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" required aria-describedby="err-nameEn">
+              <p class="field-error" id="err-nameEn" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="email"><span class="fnum">02</span>이메일<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="email" id="email" name="email" placeholder="예: name@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="err-email">
+          <p class="field-error" id="err-email" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="birthDate"><span class="fnum">03</span>생년월일<span class="req" aria-hidden="true">*</span></label>
+          <input class="input input-date" type="date" id="birthDate" name="birthDate" autocomplete="bday" required aria-describedby="err-birthDate">
+          <p class="field-error" id="err-birthDate" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="address"><span class="fnum">04</span>주소<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="address" name="address" placeholder="예: 제주특별자치도 서귀포시 어디로 00, 000동 000호" autocomplete="street-address" maxlength="150" required aria-describedby="err-address">
+          <p class="field-error" id="err-address" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="phone"><span class="fnum">05</span>연락처<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="13" required aria-describedby="err-phone">
+          <p class="field-error" id="err-phone" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- SECTION 02 · 신상 정보 -->
+      <section class="card" aria-labelledby="sec2Title">
+        <div class="section-head">
+          <span class="section-tag">SECTION 02</span>
+          <h2 id="sec2Title">신상 정보</h2>
+        </div>
+
+        <fieldset class="field-group radio-group">
+          <legend class="field-label"><span class="fnum">06</span>결혼여부<span class="req" aria-hidden="true">*</span></legend>
+          <div class="segmented" role="radiogroup" aria-label="결혼여부">
+            <label class="seg-option">
+              <input type="radio" name="maritalStatus" id="marital-married" value="결혼">
+              <span>결혼</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="maritalStatus" id="marital-single" value="미혼">
+              <span>미혼</span>
+            </label>
+          </div>
+          <p class="field-error" id="err-maritalStatus" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset class="field-group radio-group">
+          <legend class="field-label"><span class="fnum">07</span>성별<span class="req" aria-hidden="true">*</span></legend>
+          <div class="segmented" role="radiogroup" aria-label="성별">
+            <label class="seg-option">
+              <input type="radio" name="gender" id="gender-male" value="남자">
+              <span>남자</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="gender" id="gender-female" value="여자">
+              <span>여자</span>
+            </label>
+          </div>
+          <p class="field-error" id="err-gender" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="job"><span class="fnum">08</span>직업<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="job" name="job" placeholder="예: 회사원, 교사, 학생, 자영업" autocomplete="organization-title" maxlength="60" required aria-describedby="err-job">
+          <p class="field-error" id="err-job" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="referrer"><span class="fnum">09</span>소개한 사람<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="referrer" name="referrer" placeholder="예: 지인 이름, 네이버 검색, 인스타그램 등" autocomplete="off" maxlength="80" required aria-describedby="err-referrer">
+          <p class="field-error" id="err-referrer" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- SECTION 03 · 비상연락망 -->
+      <section class="card" aria-labelledby="sec3Title">
+        <div class="section-head">
+          <span class="section-tag">SECTION 03</span>
+          <h2 id="sec3Title">비상연락망</h2>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="emergencyName"><span class="fnum">10</span>비상연락인 성명<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="emergencyName" name="emergencyName" placeholder="비상연락망에 등록할 분의 성명" autocomplete="off" maxlength="30" required aria-describedby="err-emergencyName">
+          <p class="field-error" id="err-emergencyName" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="relation"><span class="fnum">11</span>관계<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="relation" name="relation" placeholder="예: 배우자, 부모, 형제, 친구" autocomplete="off" maxlength="30" required aria-describedby="err-relation">
+          <p class="field-error" id="err-relation" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="emergencyPhone"><span class="fnum">12</span>비상 연락처<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" maxlength="13" required aria-describedby="err-emergencyPhone">
+          <p class="field-error" id="err-emergencyPhone" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="emergencyAddress"><span class="fnum">13</span>비상 연락처 주소<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="emergencyAddress" name="emergencyAddress" placeholder="비상연락인의 주소" autocomplete="off" maxlength="150" required aria-describedby="err-emergencyAddress">
+          <label class="check-row check-row-inline" for="sameAsAddress">
+            <input type="checkbox" id="sameAsAddress" name="sameAsAddress">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">본인 주소와 동일</span>
+          </label>
+          <p class="field-error" id="err-emergencyAddress" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- SECTION 04 · 신체 정보 -->
+      <section class="card" aria-labelledby="sec4Title">
+        <div class="section-head">
+          <span class="section-tag">SECTION 04</span>
+          <h2 id="sec4Title">신체 정보</h2>
+        </div>
+
+        <div class="field-grid three">
+          <div class="field">
+            <label class="field-label" for="heightCm"><span class="fnum">14</span>신장<span class="req" aria-hidden="true">*</span></label>
+            <div class="unit-wrap">
+              <input class="input" type="number" id="heightCm" name="heightCm" placeholder="170" inputmode="decimal" min="100" max="250" step="0.1" required aria-describedby="err-heightCm">
+              <span class="unit" aria-hidden="true">cm</span>
+            </div>
+            <p class="field-error" id="err-heightCm" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="weightKg"><span class="fnum">15</span>체중<span class="req" aria-hidden="true">*</span></label>
+            <div class="unit-wrap">
+              <input class="input" type="number" id="weightKg" name="weightKg" placeholder="65" inputmode="decimal" min="20" max="300" step="0.1" required aria-describedby="err-weightKg">
+              <span class="unit" aria-hidden="true">kg</span>
+            </div>
+            <p class="field-error" id="err-weightKg" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="shoeMm"><span class="fnum">16</span>신발사이즈<span class="req" aria-hidden="true">*</span></label>
+            <div class="unit-wrap">
+              <input class="input" type="number" id="shoeMm" name="shoeMm" placeholder="260" inputmode="numeric" min="100" max="350" step="1" required aria-describedby="err-shoeMm">
+              <span class="unit" aria-hidden="true">mm</span>
+            </div>
+            <p class="field-error" id="err-shoeMm" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 · 증명사진 -->
+      <section class="card" aria-labelledby="sec5Title">
+        <div class="section-head">
+          <span class="section-tag">SECTION 05</span>
+          <h2 id="sec5Title">증명사진</h2>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="photo"><span class="fnum">17</span>증명사진<span class="req" aria-hidden="true">*</span></label>
+          <input class="sr-only" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" aria-describedby="photoHelp err-photo">
+
+          <div class="photo-drop" id="photoDrop">
+            <label class="photo-pick" for="photo">
+              <span class="photo-pick-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <rect x="3.5" y="7" width="25" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="16" cy="14.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M9.5 26c1.4-3 3.9-4.5 6.5-4.5s5.1 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="photo-pick-text">
+                <strong>증명사진 첨부</strong>
+                <span>여기를 눌러 사진을 선택하세요 · 1장 · 최대 10MB · JPG / PNG / HEIC</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="photo-preview" id="photoPreview" hidden>
+            <div class="photo-frame">
+              <img id="photoImg" alt="증명사진 미리보기">
+            </div>
+            <div class="photo-meta">
+              <p class="photo-name" id="photoName"></p>
+              <p class="photo-info" id="photoInfo"></p>
+              <div class="photo-actions">
+                <label class="btn-mini" for="photo">다른 사진</label>
+                <button class="btn-mini btn-mini-danger" type="button" id="photoRemove">삭제</button>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint" id="photoHelp">선택한 사진은 긴 변 1200px · JPEG(85%)로 자동 압축되어 비공개 Drive 폴더에 저장됩니다. 원본 파일명과 형식도 함께 기록됩니다.</p>
+          <p class="field-error" id="err-photo" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- 제출 실패 안내 -->
+      <div class="notice notice-error" id="submitError" role="alert" hidden tabindex="-1">
+        <strong>전송하지 못했습니다.</strong>
+        <span id="submitErrorText">인터넷 연결을 확인한 뒤 다시 제출해 주세요. 입력한 내용은 이 화면에 그대로 남아 있습니다.</span>
+      </div>
+
+      <!-- 제출 -->
+      <div class="submit-area">
+        <button class="btn-primary btn-submit" type="submit" id="submitBtn">
+          <span class="btn-spinner" aria-hidden="true" hidden></span>
+          <span class="btn-label" id="submitLabel">기록 제출하기</span>
+        </button>
+        <p class="submit-note">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.2 7V5.2a3.8 3.8 0 0 1 7.6 0V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.8" y="7" width="10.4" height="7.2" rx="1.8" fill="currentColor"/></svg>
+          제출 내용은 스쿠버홀릭 제주 비공개 시트로만 안전하게 전송됩니다.
+        </p>
+      </div>
+    </form>
+
+    <!-- ───────────────────────── Result view ───────────────────────── -->
+    <section class="result-view" id="resultView" aria-labelledby="resultTitle" hidden>
+      <div class="card result-card">
+        <div class="result-icon" id="resultIcon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="result-mode" id="resultMode">시트 전송 완료</span>
+        <h2 id="resultTitle">제출이 완료되었습니다</h2>
+        <p class="result-sub" id="resultSub"></p>
+        <dl class="result-meta">
+          <div><dt>접수번호</dt><dd id="resultId">-</dd></div>
+          <div><dt>제출일시</dt><dd id="resultTime">-</dd></div>
+        </dl>
+      </div>
+
+      <div class="notice notice-info" id="resultNotice" hidden>
+        <strong>미리보기(데모) 모드입니다.</strong>
+        <span>아직 Google 시트에 연결되지 않아 서버로 전송되지 않았습니다. 아래 요약과 JSON·A4 인쇄(PDF)로 제출 내역을 확인할 수 있습니다.</span>
+      </div>
+
+      <div class="card summary-card">
+        <div class="summary-head">
+          <h3>제출 요약</h3>
+          <span class="mask-badge">민감 정보 가림 표시</span>
+        </div>
+        <dl class="summary-list" id="summaryList"></dl>
+        <p class="summary-note">화면 요약에서는 개인정보 일부가 가려져 표시됩니다. A4 인쇄 / PDF 저장에는 기록파일 원본 내용이 그대로 출력됩니다.</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" type="button" id="newRecordBtn">새 기록 작성</button>
+        <button class="btn-outline" type="button" id="printBtn">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 7V3.5h8V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="7" width="14" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="11.5" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          A4 인쇄 / PDF 저장
+        </button>
+        <button class="btn-ghost" type="button" id="downloadJsonBtn">제출 내역 JSON 저장</button>
+      </div>
+      <p class="result-footnote">이 화면을 닫으면 입력한 개인정보는 메모리에서 사라집니다. 이 브라우저에는 저장되지 않습니다.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-main">스쿠버홀릭 제주점 · PADI 교육 등록 양식</p>
+    <p class="footer-addr">제주 서귀포시 막숙포로 42-4 1층</p>
+  </footer>
+</div>
+
+<!-- ───────────────────────── A4 인쇄용 기록파일 (화면에서는 숨김) ───────────────────────── -->
+<section class="print-sheet" id="printSheet" aria-hidden="true">
+  <header class="ps-head">
+    <div class="ps-brand">
+      <p class="ps-brand-top">SCUBAHOLIC JEJU · 스쿠버홀릭 제주</p>
+      <h1>PADI 학생기록파일 <span class="ps-conf">(기밀사항)</span></h1>
+    </div>
+    <table class="ps-meta">
+      <tr><th>접수번호</th><td id="psId">-</td></tr>
+      <tr><th>제출일시</th><td id="psTime">-</td></tr>
+      <tr><th>구분</th><td id="psMode">-</td></tr>
+    </table>
+  </header>
+
+  <div class="ps-body">
+    <table class="ps-table" id="psTable"></table>
+    <div class="ps-photo">
+      <div class="ps-photo-frame">
+        <img id="psPhotoImg" alt="증명사진">
+        <span class="ps-photo-none" id="psPhotoNone">증명사진</span>
+      </div>
+      <p class="ps-photo-cap">증명사진 (3×4)</p>
+    </div>
+  </div>
+
+  <p class="ps-consent" id="psConsent">개인정보 수집·이용 동의: 동의함</p>
+
+  <div class="ps-sign">
+    <div class="ps-sign-box">
+      <span class="ps-sign-label">학생 확인 서명</span>
+      <span class="ps-sign-line"></span>
+    </div>
+    <div class="ps-sign-box">
+      <span class="ps-sign-label">담당 강사 확인</span>
+      <span class="ps-sign-line"></span>
+    </div>
+  </div>
+
+  <footer class="ps-foot">스쿠버홀릭 제주점 · PADI 교육 등록 양식 · 제주 서귀포시 막숙포로 42-4 1층</footer>
+</section>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
