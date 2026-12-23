@@ -12,11 +12,11 @@
   <meta name="apple-mobile-web-app-title" content="학생기록파일">
   <meta name="format-detection" content="telephone=no">
   <title>PADI 학생기록파일 (기밀사항) · 스쿠버홀릭 제주</title>
-  <link rel="manifest" href="manifest.json?v=2.1">
+  <link rel="manifest" href="manifest.json?v=2.2">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2.1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.1">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.1">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.2">
 </head>
 <body>
 <div class="app" id="app">
@@ -160,7 +160,7 @@
         </section>
 
         <!-- SECTION 01 · 기본 정보 -->
-        <section class="card" aria-labelledby="sec1Title">
+        <section class="card form-grid" aria-labelledby="sec1Title">
           <div class="section-head">
             <span class="section-tag">SECTION 01</span>
             <h2 id="sec1Title">기본 정보</h2>
@@ -195,13 +195,13 @@
             <p class="field-error" id="err-birthDate" role="alert" hidden></p>
           </div>
 
-          <div class="field">
+          <div class="field field-wide">
             <label class="field-label" for="address"><span class="fnum">04</span>주소<span class="req" aria-hidden="true">*</span></label>
             <input class="input" type="text" id="address" name="address" placeholder="예: 제주특별자치도 서귀포시 어디로 00, 000동 000호" autocomplete="street-address" maxlength="150" required aria-describedby="err-address">
             <p class="field-error" id="err-address" role="alert" hidden></p>
           </div>
 
-          <div class="field">
+          <div class="field field-wide">
             <label class="field-label" for="phone"><span class="fnum">05</span>연락처<span class="req" aria-hidden="true">*</span></label>
             <input class="input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="13" required aria-describedby="err-phone">
             <p class="field-error" id="err-phone" role="alert" hidden></p>
@@ -209,7 +209,7 @@
         </section>
 
         <!-- SECTION 02 · 신상 정보 -->
-        <section class="card" aria-labelledby="sec2Title">
+        <section class="card form-grid" aria-labelledby="sec2Title">
           <div class="section-head">
             <span class="section-tag">SECTION 02</span>
             <h2 id="sec2Title">신상 정보</h2>
@@ -259,7 +259,7 @@
         </section>
 
         <!-- SECTION 03 · 비상연락망 -->
-        <section class="card" aria-labelledby="sec3Title">
+        <section class="card form-grid" aria-labelledby="sec3Title">
           <div class="section-head">
             <span class="section-tag">SECTION 03</span>
             <h2 id="sec3Title">비상연락망</h2>
@@ -277,13 +277,13 @@
             <p class="field-error" id="err-relation" role="alert" hidden></p>
           </div>
 
-          <div class="field">
+          <div class="field field-wide">
             <label class="field-label" for="emergencyPhone"><span class="fnum">12</span>비상 연락처<span class="req" aria-hidden="true">*</span></label>
             <input class="input" type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" maxlength="13" required aria-describedby="err-emergencyPhone">
             <p class="field-error" id="err-emergencyPhone" role="alert" hidden></p>
           </div>
 
-          <div class="field">
+          <div class="field field-wide">
             <label class="field-label" for="emergencyAddress"><span class="fnum">13</span>비상 연락처 주소<span class="req" aria-hidden="true">*</span></label>
             <input class="input" type="text" id="emergencyAddress" name="emergencyAddress" placeholder="비상연락인의 주소" autocomplete="off" maxlength="150" required aria-describedby="err-emergencyAddress">
             <label class="check-row check-row-inline" for="sameAsAddress">
@@ -296,7 +296,7 @@
         </section>
 
         <!-- SECTION 04 · 신체 정보 -->
-        <section class="card" aria-labelledby="sec4Title">
+        <section class="card form-grid" aria-labelledby="sec4Title">
           <div class="section-head">
             <span class="section-tag">SECTION 04</span>
             <h2 id="sec4Title">신체 정보</h2>
@@ -571,8 +571,8 @@
   <footer class="ps-foot">스쿠버홀릭 제주점 · PADI 교육 등록 양식 · 제주 서귀포시 막숙포로 42-4 1층</footer>
 </section>
 
-<script src="config.js"></script>
-<script src="consents-data.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2.2"></script>
+<script src="consents-data.js?v=2.2"></script>
+<script src="app.js?v=2.2"></script>
 </body>
 </html>

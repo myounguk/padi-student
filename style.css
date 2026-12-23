@@ -1732,3 +1732,199 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   }
   .ps-sig-val { display: block; margin-top: 1mm; font-size: 8pt; font-weight: 700; color: #111; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v2.2 — iPad · 태블릿 최적화 (768px 이상 화면 전용)
+   · 아이폰(390px)과 A4 인쇄(@media print)는 위 규칙을 그대로 사용
+   · 화면(screen) 미디어에만 적용해 인쇄 레이아웃은 건드리지 않는다
+   ═══════════════════════════════════════════════════════════════ */
+@media screen and (min-width: 768px) {
+  /* ── 헤더 · 본문 · 푸터: 720px → 1000px ── */
+  .header-inner {
+    max-width: 1000px;
+    padding: 24px 32px 40px;
+  }
+  .header-kicker { margin-top: 24px; font-size: 12.5px; }
+  .header-title { font-size: 40px; }
+  .header-sub { font-size: 16px; }
+  .header-chips li { padding: 5px 12px; font-size: 12.5px; }
+
+  .main {
+    max-width: 1000px;
+    padding: 0 32px;
+  }
+  .site-footer {
+    max-width: 1000px;
+    padding: 20px 32px calc(30px + env(safe-area-inset-bottom, 0px));
+    font-size: 13px;
+  }
+
+  .card { padding: 26px 28px 28px; margin-bottom: 16px; }
+
+  /* ── 공통 글자·터치 크기 ── */
+  .notice { font-size: 14.5px; padding: 13px 16px; }
+  .input { height: 54px; }
+  .input-date { min-height: 54px; line-height: 52px; }
+  .field-hint { font-size: 13px; }
+  .field-error { font-size: 13.5px; }
+  .section-head h2 { font-size: 20px; }
+  .section-tag { font-size: 11.5px; padding: 4px 8px; }
+
+  .consent-head h2 { font-size: 19px; }
+  .consent-list > div { grid-template-columns: 86px 1fr; font-size: 14.5px; }
+  .check-row { padding: 13px 14px; }
+  .check-box { width: 24px; height: 24px; }
+  .check-row input:checked + .check-box::after { width: 7px; height: 11px; margin-top: 3px; }
+  .check-text { font-size: 15px; }
+  .check-row-inline .check-text { font-size: 15px; }
+
+  /* ── 5단계 스테퍼: 라벨·아이콘 확대 ── */
+  .stepper { top: 10px; margin-bottom: 18px; padding: 14px 10px 10px; border-radius: 18px; }
+  .step-btn { gap: 6px; }
+  .step-dot { width: 38px; height: 38px; font-size: 15px; border-width: 2px; }
+  .step-label { font-size: 14px; letter-spacing: -.02em; }
+  .stepper-item:not(:last-child)::after {
+    top: 19px;
+    left: calc(50% + 21px);
+    width: calc(100% - 42px);
+    height: 3px;
+  }
+  .stepper-item.is-current .step-dot { box-shadow: 0 0 0 4px rgba(23, 159, 190, .18); }
+  .stepper-item.is-done .step-dot::before { font-size: 17px; }
+  .stepper-status { margin-top: 8px; font-size: 13px; }
+
+  .step-head { margin: 4px 4px 16px; }
+  .step-kicker { font-size: 12.5px; }
+  .step-head h2 { font-size: 28px; }
+  .step-time { font-size: 13px; padding: 4px 11px; }
+  .step-head p { font-size: 15px; }
+
+  /* ── 1단계 학생기록: 2열 그리드 ── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    align-items: start;
+  }
+  .form-grid > .section-head,
+  .form-grid > .field-grid,
+  .form-grid > .field-group:not(.radio-group),
+  .form-grid > .field-wide { grid-column: 1 / -1; }
+
+  .form-grid > .field,
+  .form-grid > .field-group { margin-bottom: 16px; }
+  .form-grid > .field:last-child { margin-bottom: 0; }
+
+  /* 01 성명 — 한글/영문 나란히 */
+  .form-grid > .field-group:not(.radio-group) .field-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+  }
+  .form-grid .field-label { font-size: 15.5px; }
+  .form-grid .sub-label { font-size: 13.5px; }
+
+  /* 06 결혼여부 / 07 성별 — 한 줄에 나란히 */
+  .form-grid .segmented { gap: 10px; }
+  .form-grid .seg-option span { height: 52px; font-size: 16px; }
+
+  /* 14~16 신장·체중·신발사이즈 */
+  .form-grid .field-grid.three { gap: 16px; }
+  .form-grid .field-grid.three .field-label { font-size: 15px; gap: 6px; }
+  .form-grid .field-grid.three .fnum { min-width: 22px; font-size: 11px; padding: 0 4px; }
+  .form-grid .field-grid.three .input { padding: 0 12px; padding-right: 36px; }
+  .form-grid .field-grid.three .unit { right: 12px; font-size: 13px; }
+
+  /* 17 증명사진 — 카드 전체 폭 그대로 */
+  .photo-pick { padding: 22px 18px; }
+  .photo-pick-icon { width: 54px; height: 54px; }
+  .photo-pick-icon svg { width: 31px; height: 31px; }
+  .photo-pick-text strong { font-size: 16px; }
+  .photo-pick-text span { font-size: 13.5px; }
+  .photo-frame { width: 104px; height: 134px; }
+  .photo-name { font-size: 14.5px; max-width: 320px; }
+  .photo-info { font-size: 13px; }
+
+  /* ── 2~5단계 동의서: 읽기 편한 본문 ── */
+  .doc-card { padding-top: 22px; }
+  .doc-title { font-size: 21px; }
+  .doc-lead { font-size: 14px; }
+  .doc-text { margin-bottom: 14px; padding: 15px 16px; font-size: 14.5px; line-height: 1.7; }
+  .doc-subhead { margin: 22px 0 10px; padding-top: 16px; font-size: 18px; }
+  .doc-sentence { padding: 13px 16px; font-size: 15.5px; }
+  .doc-identity { gap: 4px 18px; padding: 11px 14px; font-size: 14px; }
+  .check-row.doc-agree { margin-bottom: 10px; padding: 13px 15px; }
+  .check-row.doc-agree .check-text { font-size: 15px; }
+  .consent-item { padding: 13px 15px; }
+  .consent-item-text { margin-bottom: 10px; font-size: 15px; }
+  .rule-check .check-text { font-size: 15px; }
+  .check-row.check-master .check-text { font-size: 16px; }
+  .inline-activity { height: 42px; width: 200px; font-size: 15px; }
+  .health-warning { padding: 12px 15px; font-size: 14px; }
+  .health-warning .hw-list { font-size: 13.5px; }
+  .btn-mini { height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .health-toolbar .hint { font-size: 13px; }
+
+  /* 건강 진술서 34문항 — 문항(왼쪽)과 YES/NO(오른쪽) 한 줄 정렬 */
+  .health-list { gap: 10px; }
+  .health-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 16px;
+    border-radius: 13px;
+  }
+  .hq-text { flex: 1 1 auto; min-width: 0; gap: 10px; font-size: 15px; line-height: 1.55; }
+  .hq-num { min-width: 26px; height: 23px; font-size: 12px; }
+  .hq-options { flex: 0 0 204px; margin-top: 0; gap: 8px; }
+  .hq-opt span { height: 46px; font-size: 15.5px; border-radius: 11px; }
+
+  /* ── 전자서명 패드: 아이패드에서 크게 (내부 1000×300 해상도 유지) ── */
+  .sign-card { margin: 18px 0 14px; padding: 16px; border-radius: 16px; }
+  .sign-title { font-size: 15.5px; }
+  .sign-pad-wrap { border-radius: 14px; }
+  .sign-canvas { aspect-ratio: 10 / 3.2; min-height: 200px; }
+  .sign-placeholder { font-size: 15px; }
+  .pad-state { font-size: 13.5px; }
+  .guardian-block { margin-top: 20px; padding-top: 18px; }
+  .doc-card .date-field { max-width: 360px; }
+  .doc-card .date-field .input { width: 100%; }
+
+  /* ── 하단 이동·제출 바 ── */
+  .wizard-nav { gap: 10px; padding: 10px; border-radius: 18px; }
+  .wizard-nav .btn-primary,
+  .wizard-nav .btn-outline { height: 56px; font-size: 16.5px; }
+  .wizard-nav .nav-prev { flex: 0 0 160px; }
+  .submit-note { font-size: 13px; }
+
+  /* ── 결과 화면 ── */
+  .result-card h2 { font-size: 26px; }
+  .result-sub { font-size: 15px; }
+  .summary-row { grid-template-columns: 140px 1fr; font-size: 15px; }
+  .result-actions { gap: 10px; }
+  .result-actions .btn-primary,
+  .result-actions .btn-outline { height: 56px; font-size: 16.5px; }
+}
+
+@media screen and (min-width: 960px) {
+  .header-inner { padding: 28px 32px 44px; }
+  .header-title { font-size: 44px; }
+  .card { padding: 28px 32px 30px; }
+
+  .step-dot { width: 42px; height: 42px; font-size: 16px; }
+  .step-label { font-size: 15px; }
+  .stepper-item:not(:last-child)::after {
+    top: 21px;
+    left: calc(50% + 23px);
+    width: calc(100% - 46px);
+  }
+  .step-head h2 { font-size: 30px; }
+
+  .form-grid { column-gap: 26px; }
+  .form-grid > .field-group:not(.radio-group) .field-stack { column-gap: 26px; }
+
+  .hq-text { font-size: 15.5px; }
+  .hq-options { flex-basis: 220px; }
+  .hq-opt span { height: 48px; }
+  .sign-canvas { aspect-ratio: 10 / 3.1; }
+}
