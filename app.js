@@ -1930,12 +1930,20 @@
     window.scrollTo(0, 0);
 
     if (r.mode === 'live') {
+      var sc = r.serverConsents;
+      var consentSaved = !!sc && (!sc.failed || sc.failed.length === 0);
       els.resultIcon.classList.remove('is-demo');
       els.resultMode.classList.remove('is-demo');
-      els.resultMode.textContent = '5종 서류 시트 전송 완료';
-      els.resultTitle.textContent = '제출이 완료되었습니다';
-      els.resultSub.textContent = '학생기록파일과 PADI 필수 동의서 4종이 안전하게 접수되었습니다. 담당 강사가 확인 후 연락드립니다.';
       els.resultNotice.hidden = true;
+      if (consentSaved) {
+        els.resultMode.textContent = '5종 서류 시트 전송 완료';
+        els.resultTitle.textContent = '제출이 완료되었습니다';
+        els.resultSub.textContent = '학생기록파일과 PADI 필수 동의서 4종이 안전하게 접수되었습니다. 담당 강사가 확인 후 연락드립니다.';
+      } else {
+        els.resultMode.textContent = '학생기록 시트 저장 완료';
+        els.resultTitle.textContent = '학생기록이 접수되었습니다';
+        els.resultSub.textContent = '학생기록파일은 시트에 저장되었습니다. 동의서 4종은 Google Apps Script를 v2.0으로 재배포한 뒤 다시 제출해야 시트에 함께 저장됩니다.';
+      }
     } else {
       els.resultIcon.classList.add('is-demo');
       els.resultMode.classList.add('is-demo');
