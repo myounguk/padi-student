@@ -1,10 +1,18 @@
-# PADI 학생기록파일 + 필수 동의서 4종 — 스쿠버홀릭 제주 (v2.0)
+# PADI 학생기록파일 + 필수 동의서 4종 — 스쿠버홀릭 제주 (v2.3)
 
 스쿠버홀릭 제주점 PADI 교육 등록용 **학생기록파일 + PADI 필수 동의서 4종 전자서명 패키지** 웹앱입니다.
 정적 웹앱(GitHub Pages)이며, 제출 내용은 운영자의 **비공개 Google 스프레드시트**와 **소유자 전용 Google Drive 폴더**에만 저장됩니다.
 
 - 배포 주소: <https://myounguk.github.io/padi-student/>
 - 이 저장소에는 **시트 URL·키·학생 개인정보가 전혀 들어 있지 않습니다.**
+
+## 한국어 | English (v2.3)
+
+- 헤더 우측 상단의 **`KO | EN`** 토글로 화면 전체(1~5단계·미성년자 보호자 안내·결과 화면·A4 인쇄/PDF)를 한국어↔영어로 바꿉니다.
+- **`?lang=en`** 으로 열면 처음부터 영문으로 시작합니다. (예: `https://myounguk.github.io/padi-student/?lang=en`)
+- `localStorage` 를 쓰지 않고, 언어를 바꿔도 입력값·체크·서명·사진은 그대로 유지됩니다.
+- 영문 동의서 4종은 PADI 표준 영문 원문(Medical Statement · Standard Safe Diving Practices · Non-Agency Disclosure / Liability Release)을 따랐습니다.
+- 시트로 보내는 payload 구조(키·형식)는 한국어와 100% 동일합니다. 결혼여부·성별 선택 값(`결혼`/`미혼`/`남자`/`여자`)은 시트 호환을 위해 영문 화면에서도 같은 값을 보내고, 화면에만 `Married`/`Single`/`Male`/`Female` 로 표시합니다. (건강 진술서 `전체답변(JSON)`의 질문 문구 `q` 만 손님이 읽은 언어로 저장됩니다.)
 
 ## 5단계 올인원 흐름 (v2.0)
 
@@ -49,7 +57,8 @@
 | `index.html` | 5단계 위저드 화면 (학생기록 17항목 + 동의서 4종 + 결과 화면 + A4 인쇄용 5종 서류) |
 | `style.css` | 오션 네이비/딥 블루 디자인, 모바일(iPhone Safari 390px) 우선, 스테퍼·전자서명 패드·`@media print` A4 |
 | `app.js` | 위저드 단계 검증, 전자서명 캔버스, 미성년자 판정, 건강 YES 경고, 동의서 페이로드, 시트 전송 |
-| `consents-data.js` | 원본 Google Forms 4종에서 옮긴 동의서 문항 원문 데이터 |
+| `consents-data.js` | 원본 Google Forms 4종에서 옮긴 동의서 문항 원문 데이터 (한국어) |
+| `i18n.js` | v2.3 — 영문 UI 문구 사전(PADI_I18N) + 영문 동의서 4종 원문(PADI_CONSENTS_EN) |
 | `config.js` | Apps Script 웹 앱 URL 설정 (빈 값 = 데모 모드) |
 | `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.png` | 홈 화면에 추가(PWA)용 — PADI 앱 아이콘(2026-12-23 교체, `#306ECC` 풀블리드 정사각형) |
 | `apps-script/Code.gs` | Google Apps Script v2.0.0 — 학생기록 24열 + 동의서 4개 탭 + 전자서명 PNG 비공개 저장 |

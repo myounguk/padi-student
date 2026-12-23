@@ -30,7 +30,7 @@
   --radius-lg: 18px;
   --radius-md: 13px;
   --shadow-card: 0 1px 2px rgba(7, 37, 56, .05), 0 8px 24px -14px rgba(7, 37, 56, .18);
-  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans CJK KR", "Noto Sans", sans-serif;
 }
 
 *,
@@ -120,6 +120,7 @@ button, input, label { font-family: inherit; }
   font-weight: 700;
   letter-spacing: .02em;
   color: #f2fafc;
+  white-space: nowrap;
 }
 
 .conf-badge {
@@ -1927,4 +1928,110 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   .hq-options { flex-basis: 220px; }
   .hq-opt span { height: 48px; }
   .sign-canvas { aspect-ratio: 10 / 3.1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v2.3 — KO | EN 언어 전환 · 영문 레이아웃 보정
+   · 기존 v2.2(아이패드 2열·서명 패드)와 iPhone 390px 규칙은 그대로 두고
+     헤더 우측 토글과 영문에서만 필요한 최소 조정만 더합니다.
+   ═══════════════════════════════════════════════════════════════ */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lang-btn {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #d6f1f8;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.lang-btn.is-active {
+  background: #ffffff;
+  color: var(--navy-900);
+  box-shadow: 0 1px 3px rgba(4, 19, 31, .28);
+}
+.lang-btn:focus-visible {
+  outline: 2px solid var(--sea-400);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 480px) {
+  .topbar { gap: 6px; }
+  .topbar-right { gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-name { font-size: 13px; letter-spacing: .01em; }
+  .conf-badge { padding: 3px 8px 3px 6px; gap: 4px; font-size: 11px; }
+  .conf-badge svg { width: 11px; height: 11px; }
+  .lang-switch { padding: 2px; }
+  .lang-btn { min-width: 40px; height: 36px; padding: 0 7px; font-size: 12px; }
+}
+
+@media screen and (max-width: 359px) {
+  .conf-badge { display: none; }
+}
+
+@media screen and (min-width: 768px) {
+  .topbar-right { gap: 10px; }
+  .lang-btn { min-width: 56px; height: 44px; font-size: 14px; }
+}
+
+/* 영문: 헤더 부제는 <br> 없이 자연스럽게 흐르게 */
+html[lang="en"] .header-sub br { display: none; }
+
+/* 영문: 개인정보 안내 항목 이름 열 너비 */
+html[lang="en"] .consent-list > div { grid-template-columns: 96px 1fr; }
+@media screen and (min-width: 768px) {
+  html[lang="en"] .consent-list > div { grid-template-columns: 124px 1fr; }
+}
+
+/* 영문: 5단계 스테퍼 라벨이 390px에서도 한 줄에 들어가도록 */
+html[lang="en"] .stepper .step-label {
+  font-size: 9.8px;
+  letter-spacing: -.015em;
+}
+@media screen and (min-width: 768px) {
+  html[lang="en"] .stepper .step-label { font-size: 13.5px; letter-spacing: -.01em; }
+}
+
+/* 영문: 인쇄 표의 "Answer" / "Agreed" 머리글·값이 좁은 열에서 줄바꿈되지 않도록 */
+@media print {
+  html[lang="en"] .ps-doc-table .qn { width: 16mm; }
+  html[lang="en"] .ps-doc-table th.qn,
+  html[lang="en"] .ps-doc-table td.qn { white-space: nowrap; }
+}
+
+/* 영문: 긴 문장이 단어 중간에서 끊기지 않도록 */
+html[lang="en"] .doc-text,
+html[lang="en"] .doc-sentence,
+html[lang="en"] .check-row.doc-agree .check-text,
+html[lang="en"] .consent-item-text,
+html[lang="en"] .dc-meta,
+html[lang="en"] .summary-note,
+html[lang="en"] .notice {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
