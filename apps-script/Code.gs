@@ -2,7 +2,7 @@
  * 스쿠버홀릭 제주 · PADI 학생기록파일 (기밀사항) — Google Apps Script
  *
  * 사용 방법 (자세한 순서는 SETUP.md)
- *   1. scubaholic.jeju@gmail.com 계정으로 새 Google 스프레드시트를 엽니다.
+ *   1. divingtv.holic@gmail.com 계정으로 새 Google 스프레드시트를 엽니다.
  *   2. 확장 프로그램 → Apps Script → 이 파일(Code.gs) 전체를 붙여넣고 저장합니다.
  *   3. 배포 → 새 배포 → 웹 앱
  *        · 실행 계정: 나
