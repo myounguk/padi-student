@@ -29,6 +29,7 @@ var SPREADSHEET_ID = '';
    비워 두면 이름이 FOLDER_NAME 인 폴더를 찾거나 없으면 자동으로 만듭니다. */
 var FOLDER_ID = '';
 
+var CODE_VERSION = '1.0.1';
 var TIMEZONE = 'Asia/Seoul';
 var PHOTO_MAX_BYTES = 10 * 1024 * 1024; /* 10MB */
 var LOCK_WAIT_MS = 30000;
@@ -54,6 +55,7 @@ function doGet() {
   return jsonOutput_({
     ok: true,
     service: 'SCUBAHOLIC PADI Student Record',
+    version: CODE_VERSION,
     time: nowSeoul_()
   });
 }
@@ -98,7 +100,7 @@ function doPost(e) {
     if (data.photo && data.photo.dataBase64) {
       var saved = savePhoto_(data, now);
       photoUrl = saved.url;
-      photoFile = saved.fileName;
+      photoFile = saved.originalName;
     }
 
     var consentAt = '';
@@ -170,7 +172,7 @@ function validate_(data) {
       return required[i][1] + ' 항목이 비어 있습니다.';
     }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(data.email).trim())) {
+  if (!/^[^\s@]+@[^\s@]+[.][A-Za-z]{2,}$/.test(String(data.email).trim())) {
     return '이메일 형식이 올바르지 않습니다.';
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data.birthDate).trim())) {
@@ -267,7 +269,7 @@ function savePhoto_(data, now) {
   var ymd = Utilities.formatDate(now, TIMEZONE, 'yyyyMMdd');
   var safeName = sanitizePart_(data.nameKo) || '학생';
   var safeBirth = sanitizePart_(data.birthDate) || '생년월일';
-  var base = ymd + '_' + safeName + '_' + safeBirth;
+  var base = [ymd, safeName, safeBirth].join('_');
   var fileName = base + '.' + ext;
   var n = 1;
   while (folder.getFilesByName(fileName).hasNext()) {
@@ -285,7 +287,8 @@ function savePhoto_(data, now) {
 
   return {
     url: file.getUrl(),
-    fileName: fileName
+    fileName: fileName,
+    originalName: text_(data.photo.originalFileName || data.photo.fileName) || fileName
   };
 }
 
@@ -299,11 +302,13 @@ function getPhotoFolder_() {
   return folder;
 }
 
+/* 파일 이름에 넣어도 되는 글자(한글·영문·숫자·하이픈)만 남깁니다.
+   ※ 이 정규식에는 백슬래시 이스케이프를 쓰지 않습니다. (복사·붙여넣기 경로에서
+     백슬래시가 사라지면 다른 뜻의 정규식이 될 수 있어 안전한 형태로 유지합니다.) */
 function sanitizePart_(v) {
   return String(v === undefined || v === null ? '' : v)
     .trim()
-    .replace(/[\\/:*?"<>|#%\s]+/g, '')
-    .replace(/\.+/g, '')
+    .replace(/[^가-힣A-Za-z0-9-]/g, '')
     .slice(0, 40);
 }
 
