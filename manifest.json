@@ -1,7 +1,7 @@
 {
   "name": "PADI 학생기록파일 · 스쿠버홀릭 제주",
   "short_name": "학생기록파일",
-  "description": "스쿠버홀릭 제주점 PADI 학생기록파일 (기밀사항) 작성 양식",
+  "description": "스쿠버홀릭 제주점 PADI 학생기록파일 + 필수 동의서 4종 전자서명 패키지 (기밀사항)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
