@@ -51,7 +51,7 @@
 | `app.js` | 위저드 단계 검증, 전자서명 캔버스, 미성년자 판정, 건강 YES 경고, 동의서 페이로드, 시트 전송 |
 | `consents-data.js` | 원본 Google Forms 4종에서 옮긴 동의서 문항 원문 데이터 |
 | `config.js` | Apps Script 웹 앱 URL 설정 (빈 값 = 데모 모드) |
-| `manifest.json`, `icon-*.png`, `icon.svg` | 홈 화면에 추가(PWA)용 |
+| `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.png` | 홈 화면에 추가(PWA)용 — PADI 앱 아이콘(2026-12-23 교체, `#306ECC` 풀블리드 정사각형) |
 | `apps-script/Code.gs` | Google Apps Script v2.0.0 — 학생기록 24열 + 동의서 4개 탭 + 전자서명 PNG 비공개 저장 |
 | `SETUP.md` | 초보자용 설정·재배포 안내 |
 
